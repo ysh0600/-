@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../core/session/session_guard.dart';
 import '../models/edit_profile_view_model.dart';
 import '../models/favorites_view_model.dart';
+import '../screens/about_screen.dart';
 import '../screens/edit_profile_screen.dart';
 import '../screens/favorites_screen.dart';
 import '../screens/home_screen.dart';
@@ -19,6 +20,7 @@ import '../screens/register_screen.dart';
 import '../screens/signup_screen.dart';
 import '../screens/splash_screen.dart';
 import '../models/tmdb_movie_dto.dart';
+import '../services/app_info_service.dart';
 import '../services/favorite_api_service.dart';
 import '../services/rating_api_service.dart';
 import '../services/tmdb_movie_service.dart';
@@ -28,6 +30,7 @@ import '../view_models/learning_member_session.dart';
 import '../view_models/paged_movies_view_model.dart';
 import '../view_models/my_ratings_view_model.dart';
 import '../services/member_api_service.dart';
+import '../view_models/about_view_model.dart';
 import '../view_models/auth_view_model.dart';
 import '../widgets/movielog_button.dart';
 import 'auth_redirect.dart';
@@ -171,6 +174,17 @@ class AppRouter {
               path: '/my',
               builder: (context, state) => const ProfileScreen(),
               routes: [
+                GoRoute(
+                  path: 'about', // 최종 경로: /my/about (AboutScreen.routePath)
+                  parentNavigatorKey: rootNavigatorKey,
+                  builder: (context, state) =>
+                      ChangeNotifierProvider<AboutViewModel>(
+                        create: (context) =>
+                            AboutViewModel(context.read<AppInfoService>())
+                              ..load(),
+                        child: const AboutScreen(),
+                      ),
+                ),
                 GoRoute(
                   path: 'profile/edit', // 최종 경로: /my/profile/edit
                   parentNavigatorKey: rootNavigatorKey,

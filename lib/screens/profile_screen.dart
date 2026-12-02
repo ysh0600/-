@@ -5,6 +5,7 @@ import 'package:movielog/view_models/learning_member_session.dart';
 import 'package:provider/provider.dart';
 
 import '../view_models/auth_view_model.dart';
+import 'about_screen.dart';
 import '../widgets/app_top_bar.dart';
 import '../widgets/genre_chips.dart';
 import '../widgets/profile_header.dart';
@@ -24,6 +25,13 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppTopBar(
         title: '내 프로필',
         actions: [
+          // 10주차: 앱 정보 진입점. 로그아웃 버튼 왼쪽에 둔다.
+          IconButton(
+            tooltip: '앱 정보',
+            color: colors.primary,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           TextButton(
             onPressed: () async {
               final auth = context.read<AuthViewModel>();

@@ -11,6 +11,7 @@ import '../core/network/tmdb_client.dart';
 import '../core/storage/token_storage.dart';
 import '../models/login_models.dart';
 import '../router/app_router.dart';
+import '../services/app_info_service.dart';
 import '../services/member_api_service.dart';
 import '../services/rating_api_service.dart';
 import '../services/sign_up_service.dart';
@@ -32,6 +33,7 @@ class MovieLogApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider<TokenStorage>.value(value: tokenStorage),
+        Provider<AppInfoService>(create: (_) => AppInfoService()),
         Provider<TmdbMovieService>(
           create: (_) => TmdbMovieService(createTmdbClient()),
         ),
