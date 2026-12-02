@@ -16,7 +16,13 @@ class AboutScreen extends StatelessWidget {
     final versionLabel = context.watch<AboutViewModel>().versionLabel;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('앱 정보')),
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text(
+          '앱 정보',
+          style: AppTextStyles.titleMedium.copyWith(color: AppColors.primary),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
@@ -53,7 +59,21 @@ class AboutScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Image.asset('assets/logos/tmdb_logo.png', width: 120),
+                Image.asset(
+                  'assets/logos/tmdb_logo.png',
+                  width: 120,
+                  // 공식 로고 파일이 없을 때는 오류 대신 글자로 보여 준다.
+                  errorBuilder: (_, _, _) => const Text(
+                    'TMDB',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 28,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 3,
+                      color: Color(0xFF01B4E4),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'This product uses the TMDB API but is not endorsed or certified by TMDB.',
